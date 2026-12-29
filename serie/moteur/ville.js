@@ -23,7 +23,7 @@ export function makeVille(){
   for(let i=0;i<5;i++){maison(-9.6,6-i*6,Math.PI/2,i,4.6+(i*7%3)*.6,false);maison(9.6,6-i*6,-Math.PI/2,i+3,4.4+(i*5%3)*.7,true)}
   maison(-4.6,-27,0,1,5,true);maison(4.6,-27,0,4,5.4,true);
   // mairie au fond
-  const m=v.mairie=new THREE.Group();m.position.set(0,0,-29);m.add(mesh(rbox(5,9,4,.2),'#fff0d2',[0,4.5,0]),mesh(cyl(.01,3.7,3.4,4),'#4b6fa8',[0,10.6,0],[0,Math.PI/4,0]),mesh(cyl(1.15,1.15,.2,32),'#fff',[0,7.2,2.05],[Math.PI/2,0,0]),mesh(rbox(.1,.8,.1,.04),'#222',[0,7.5,2.2]),mesh(rbox(.6,.1,.1,.04),'#222',[.25,7.2,2.2]));v.add(m);
+  const m=v.mairie=new THREE.Group();m.position.set(0,0,-29);m.add(mesh(rbox(5,9,4,.2),'#fff0d2',[0,4.5,0]),mesh(cyl(.01,3.7,3.4,4),'#4b6fa8',[0,10.6,0],[0,Math.PI/4,0]),mesh(cyl(1.15,1.15,.2,32),'#fff',[0,7.2,2.05],[Math.PI/2,0,0]),mesh(rbox(.1,.8,.1,.04),'#222',[0,7.5,2.2]),mesh(rbox(.6,.1,.1,.04),'#222',[.25,7.2,2.2]));m.add(mesh(rbox(1.9,3.1,.2,.1),'#4b6fa8',[0,1.55,1.97]),mesh(rbox(1.6,2.85,.2,.1),'#8a4b2e',[0,1.42,2.05]),mesh(sph(.1),'#ffd95e',[.55,1.4,2.2]));v.add(m);
   for(const[x,z,r]of[[-6.4,3.2,.9],[-6.4,-9,1.1],[6.5,-3,1],[6.5,-15,1.1],[-6.4,-21,1],[6.4,9,1]]){v.add(mesh(cyl(.16,.22,1.6),'#8a5a3c',[x,.8,z]),mesh(sph(r),'#4fae5f',[x,2.2,z]),mesh(sph(r*.7),'#66c274',[x+.35,2.9,z+.2]))}
   v.nuages=[];for(let i=0;i<6;i++){const g=new THREE.Group();for(const[a,b,r]of[[0,0,1.5],[1.6,-.2,1.1],[-1.6,-.2,1.2],[.6,.7,1.1]])g.add(mesh(sph(r),mat('#fff',{emissive:'#fff',emissiveIntensity:.35}),[a,b,0]));g.traverse(o=>{o.castShadow=o.receiveShadow=false});g.position.set(-24+i*10,14+(i*3%5),-42);v.add(g);v.nuages.push(g)}
   v.fermer=k=>v.volets.forEach((p,i)=>{const q=Math.min(1,Math.max(0,k*1.6-(i%7)*.09));p.rotation.y=p.s*(1-q)*2.9});

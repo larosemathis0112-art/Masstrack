@@ -36,7 +36,7 @@ for(const[a,b,x,y]of[[2.4,.12,.7,1.3],[2.4,.12,.7,3.1],[.12,1.8,-.45,2.2],[.12,1
 ch.add(mesh(new THREE.PlaneGeometry(14,10),basic('#1b2457'),[0,3,-7]),mesh(sph(.45),basic('#fff3c4'),[2.3,4.3,-6.5]));
 for(let i=0;i<16;i++)ch.add(mesh(sph(.03,6),basic('#fff'),[-2+i*.37%5,2+(i*1.73%3),-6.8]));
 ch.add(mesh(rbox(1.5,.5,3,.15),'#17a398',[2.6,.5,-.6]),mesh(rbox(1.2,.25,.7,.1),'#fff',[2.6,.82,-1.7]),mesh(cyl(1.5,1.5,.04,40),'#e2685d',[-.2,.02,-.4]));
-const lampe=new THREE.PointLight('#ffc37a',26,14,1.6);lampe.position.set(-1.6,3.4,1.8);lampe.castShadow=true;lampe.shadow.mapSize.set(1024,1024);lampe.shadow.bias=-.003;ch.add(lampe);
+export const lampe=new THREE.PointLight('#ffc37a',26,14,1.6);lampe.position.set(-1.6,3.4,1.8);lampe.castShadow=true;lampe.shadow.mapSize.set(1024,1024);lampe.shadow.bias=-.003;ch.add(lampe);
 const lune=new THREE.PointLight('#8fb4ff',10,8);lune.position.set(1.4,3.4,-3.6);ch.add(lune);
 export const mot=feuille(mMot);S.add(mot);
 export const table=new THREE.Group();table.position.set(0,-20,0);S.add(table);
@@ -78,6 +78,6 @@ window.rendre=T=>{
   if(T<3)texte(`ÉPISODE *${num}*`,W/2,250,74);
   dessus?.(T);
   const j=ST.findLastIndex(s=>T>=s[0]);if(j>=0&&T<finST)texte(ST[j][1],W/2,1330,98,pop(T-ST[j][0]));
-  if(T>suite[0]){texte(`*Épisode ${num+1} :*`,W/2,300,104,pop(T-suite[0]));if(T>suite[0]+.2)texte(suite[1],W/2,430,88,pop(T-suite[0]-.2))}};
+  if(T>suite[0]){texte(suite[2]||`*Épisode ${num+1} :*`,W/2,300,104,pop(T-suite[0]));if(T>suite[0]+.2)texte(suite[1],W/2,430,88,pop(T-suite[0]-.2))}};
 window.jpg=T=>{rendre(T);return out.toDataURL('image/jpeg',.95).slice(23)};
 window.PRET=true}
