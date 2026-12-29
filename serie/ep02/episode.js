@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {E,S,hemi,sun,ville,ger,C,leo,boul,facteur,mamie,maire,v1,v2,v3,double,cl,ss,mix,vue,vues,cligne,parle,lancer} from '/moteur/scene.js';
 import {mesh,mat,rbox,cyl,sph,makeFace} from '/moteur/persos.js';
 import {c,ST} from './repliques.js';
-const FIN=83.4;
+const FIN=75.2;
 // ---- accessoires
 const casq=new THREE.Group();casq.add(mesh(rbox(1.06,.26,.92,.12),'#1f4f94',[0,.13,0]),mesh(rbox(.8,.06,.36,.03),'#1f4f94',[0,.04,.55]),mesh(rbox(.2,.14,.04,.02),'#ffd95e',[0,.15,.47]));S.add(casq);
 const pain=(g,p,r=[0,0,0])=>{const b=new THREE.Group();b.add(mesh(new THREE.CapsuleGeometry(.11,1,8,16),'#d9943f',[0,0,0],[0,0,Math.PI/2]));for(let i=-2;i<=2;i++)b.add(mesh(rbox(.05,.03,.17,.01),'#f6d9a0',[i*.22,.105,0],[0,.5,0]));b.position.set(...p);b.rotation.set(...r);g.add(b);return b};
@@ -50,7 +50,7 @@ const P=[
   leo.at(-1.5,1.5,2.5);leo.face.set('o',{eye:1.3});leo.arms.forEach((a,i)=>a.rotation.z=(i?1:-1)*(.2+1.3*ss(.3,.6,u)));vues([[.3,2.3,7.2],[0,1.5,-.5],44],[[.3,2.2,6.6],[0,1.45,-.5],44],ss(0,2,t))}],
 [c.h3-.1,t=>{etal.visible=true;vues([[.6,2.6,4.6],[0,1.2,.2],42],[[.3,2.2,3.4],[0,1.15,.25],40],ss(0,1.6,t))}],
 // la mamie
-[c.i1-.1,(t,T)=>{const q=cl(t/2.2);mamie.at(.2,mix(-6,-1.2,q)).walk(T*9,.35);mamie.face.set('smile',{eye:1.1});leo.at(-.9,2.3,Math.PI*.9);leo.head.rotation.y=.25;vues([[.8,1.9,7.2],[0,1.5,-1],46],[[.7,1.8,6.6],[0,1.5,-1],44],q)}],
+[c.i1-.1,(t,T)=>{const q=cl(t/1.6);mamie.at(.2,mix(-6,-1.2,q)).walk(T*9,.35);mamie.face.set('smile',{eye:1.1});leo.at(-.9,2.3,Math.PI*.9);leo.head.rotation.y=.25;vues([[.8,1.9,7.2],[0,1.5,-1],46],[[.7,1.8,6.6],[0,1.5,-1],44],q)}],
 [c.i3-.1,(t,T)=>{leo.at(0,0);const k=ss(.05,.25,t);bouche(k);leo.face.set('flat',{eye:1.3+.08*Math.sin(T*9),lookX:.5*Math.sin(t*5),brow:.3,browY:.08});vues([[0,1.7,4.6],[0,1.6,0],40],[[0,1.7,3.4],[0,1.65,0],40],ss(0,.3,t))}],
 [c.j1-.1,(t,T)=>{const p=c.j3-c.j1+.1,k=ss(p,p+2.4,t);mamie.at(0,0);mamie.head.rotation.z=.14*ss(p,p+.4,t);mamie.face.set(t>p&&t<p+3?parle(T):'smile',{eye:1+.1*k,blink:t>.5&&t<.64?1:0,browY:.05*k});vues([[.2,1.75,4.6],[0,1.6,0],42],[[.1,1.7,2.8],[0,1.65,0],40],k)}],
 [c.k1-.1,(t,T)=>{const a=c.k3-c.k1,b=c.k4-c.k1+.1;leo.at(0,0);bouche(1-ss(b,b+.25,t));leo.b.position.x=t<a?Math.sin(T*55)*.02:0;if(t>b){const w=t-b;leo.arms.forEach((m,i)=>{if(w>.25){m.position.z=0;m.rotation.x=-.3;m.rotation.z=(i?1:-1)*(.2+.8*ss(.25,.5,w))}})}
