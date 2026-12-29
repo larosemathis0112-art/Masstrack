@@ -1,4 +1,4 @@
-// OUT=<dossier> node moteur/rendu.mjs planche 1,5,9 <premier n°> <échelle>   -> images de contrôle
+// EP=ep01 OUT=<dossier> node moteur/rendu.mjs planche 1,5,9 <premier n°> <échelle>   -> images de contrôle
 // OUT=<dossier> node moteur/rendu.mjs video <morceau> <total> <échelle>      -> un morceau de la vidéo
 import http from 'http';import fs from 'fs';import path from 'path';import{spawn}from'child_process';import{createRequire}from'module';
 const{chromium}=createRequire(import.meta.url)('playwright');
@@ -9,7 +9,7 @@ const srv=http.createServer((q,s)=>{const f=path.join(root,decodeURIComponent(ne
 await new Promise(r=>srv.on('listening',r));
 const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const pg=await br.newPage();pg.on('pageerror',e=>console.log('ERR',e.stack));
-await pg.goto(`http://127.0.0.1:${srv.address().port}/moteur/index.html?k=${k}`);await pg.waitForFunction('window.PRET',null,{timeout:60000});
+await pg.goto(`http://127.0.0.1:${srv.address().port}/moteur/index.html?k=${k}&ep=${process.env.EP||'ep01'}`);await pg.waitForFunction('window.PRET',null,{timeout:60000});
 const img=async t=>Buffer.from(await pg.evaluate(t=>jpg(t),t),'base64');
 if(mode==='planche'){let i=0;for(const t of a.split(',')){const s=Date.now();fs.writeFileSync(`${out}/p${String(+b+i++).padStart(3,'0')}.jpg`,await img(+t));if(i===3)console.log(t,Date.now()-s,'ms')}}
 else{const FPS=30,N=Math.round(await pg.evaluate('FIN')*FPS),i0=Math.floor(N*a/b),i1=Math.floor(N*(+a+1)/b);

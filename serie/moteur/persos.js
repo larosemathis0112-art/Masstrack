@@ -43,7 +43,7 @@ export function makeChar({skin='#f2c19a',coat='#ffca28',pants='#3d4f7c',shoe='#2
   c.face=makeFace(.41,1.05,moustache);c.face.position.y=.44;h.add(c.face);
   if(hair)h.add(mesh(rbox(1.03,.32,.88,.15),hair,[0,.78,-.03]),mesh(rbox(1.02,.6,.3,.13),hair,[0,.55,-.3]));
   extra&&extra(c,h,b);
-  c.reset=()=>{c.visible=false;c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);b.position.set(0,0,0);b.rotation.set(0,0,0);b.scale.set(1,1,1);h.rotation.set(0,0,0);c.legs.forEach(l=>l.rotation.set(0,0,0));c.arms.forEach((a,i)=>a.rotation.set(0,0,i?.12:-.12));c.face.set()};
+  c.reset=()=>{c.visible=false;c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);b.position.set(0,0,0);b.rotation.set(0,0,0);b.scale.set(1,1,1);h.rotation.set(0,0,0);c.legs.forEach(l=>l.rotation.set(0,0,0));c.arms.forEach((a,i)=>{a.rotation.set(0,0,i?.12:-.12);a.position.z=0});c.face.set()};
   c.at=(x,z,ry=0)=>{c.visible=true;c.position.set(x,0,z);c.rotation.y=ry;return c};
   // saut cartoon : p=0..1 (0/1 = au sol)
   c.hop=(p,H=.9)=>{p=((p%1)+1)%1;const g=.22;if(p<g){const q=Math.sin(p/g*Math.PI);b.scale.set(1+.13*q,1-.2*q,1+.13*q)}else{const q=(p-g)/(1-g),y=4*q*(1-q);b.position.y=H*y;b.scale.set(1-.06*y,1+.1*y,1-.06*y);c.legs[0].rotation.x=-.9*y;c.legs[1].rotation.x=.7*y;c.arms[0].rotation.z=-.12-2.1*y;c.arms[1].rotation.z=.12+2.1*y}return c};
