@@ -7,7 +7,7 @@ await Promise.all([document.fonts.load('80px Lilita'),document.fonts.load('80px 
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W*K,H*K,false);
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
 export const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,W/H,.1,120);
-const out=document.createElement('canvas');out.width=W*K;out.height=H*K;const X=out.getContext('2d');document.body.append(out);
+const out=document.createElement('canvas');out.width=W*K;out.height=H*K;export const X=out.getContext('2d');document.body.append(out);
 export const hemi=new THREE.HemisphereLight('#cfe6ff','#d8b48a',1.5),sun=new THREE.DirectionalLight('#fff0cf',3.4);
 sun.position.set(-14,16,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:60});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;S.add(hemi,sun,sun.target);

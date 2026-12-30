@@ -1,0 +1,33 @@
+# Saison 2 : Léo veut être maire
+
+**L'histoire.** Léo en a marre des règles absurdes. Il se présente contre le maire. Il a 30 jours. S'il perd, il devient un lampadaire, comme Gérard.
+
+## Les règles du jeu
+1. **1 abonné = 1 pièce** dans la cagnotte de Léo. C'est une monnaie de jeu : on ne demande jamais d'argent réel.
+2. **A ou B** en commentaire. Le vote reste ouvert 48 heures. Une personne = une voix (son premier commentaire).
+3. **Le choix gagnant est vraiment joué** dans l'épisode suivant, avec les vrais pourcentages à l'écran.
+4. **Chaque choix a un piège.** Gérard donne un indice à la fin de chaque épisode, et il n'a pas toujours raison.
+5. **La cagnotte débloque des choses :** une affiche, un micro, une voiture de campagne, puis le débat en direct contre le maire.
+6. **Le résultat final** dépend du dernier vote : Léo maire, ou Léo lampadaire.
+
+## Le calendrier : 10 épisodes en 30 jours, un tous les 3 jours
+| Jour | Épisode | Choix A | Choix B |
+|---|---|---|---|
+| J-30 | 6. Je me présente | Le mercredi revient | Croissants gratuits |
+| J-27 | 7. La promesse tourne mal | Avouer | Accuser le maire |
+| J-24 | 8. Mon équipe | Engager la mamie | Engager le facteur |
+| J-21 | 9. L'affiche | Ma vraie photo | Une photo du double |
+| J-18 | 10. Le maire triche | Le dénoncer | Tricher aussi |
+| J-15 | 11. Le sondage secret | Lire l'enveloppe | La brûler |
+| J-12 | 12. Le numéro 49 se présente aussi | Alliance | Duel |
+| J-9 | 13. Les Léo en objets veulent voter | Les libérer | Garder le secret |
+| J-6 | 14. Le grand débat | Parler de l'enfant géant | Se taire |
+| J-3 | 15. Le vote final | Léo | Le maire |
+| J-0 | Résultat, en direct ou en vidéo courte | | |
+
+## Entre deux épisodes
+- **Le lendemain :** réponse en vidéo à un commentaire (« Pourquoi tu as voté B ? »).
+- **Le surlendemain :** 10 secondes avec la cagnotte et les résultats provisoires.
+
+## Compter les votes
+Au bout de 48 heures, noter le nombre de A et de B, et le nombre d'abonnés. Ces trois chiffres suffisent pour fabriquer l'épisode suivant.
