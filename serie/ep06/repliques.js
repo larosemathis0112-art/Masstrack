@@ -23,18 +23,20 @@ p3 25.77 Sinon, je suis *éliminé*.
 d1 28.06 Ma cagnotte est presque *vide*.
 d3 30.00 *Un abonné*,
 d4 30.78 égal *une pièce*.
-e1 32.26 Et c'est *vous* qui décidez.
-f1 33.84 
-f2 35.84 
-g1 37.77 Écris *A* ou *B*.
-g2 39.14 Le choix qui gagne, je le *fais*.
-k1 41.19 Mais dans l'*urne*…
-k2 42.60 il y a *déjà* un vote.
-k3 44.25 Signé :
-k4 44.89 *Léo,*
-k5 45.51 numéro *quarante-neuf*.
-h1 47.30 Et là, Gérard me dit tout bas :
-h3 49.49 « Surtout…
-h4 50.49 *pas B.* »
-fin 51.36 
+v1 32.00 
+e1 36.46 Et c'est *vous* qui décidez.
+f1 38.04 
+f2 40.04 
+k1 42.44 Mais dans l'*urne*…
+k2 43.85 il y a *déjà* un vote.
+k3 45.50 Signé :
+k4 46.14 *Léo,*
+k5 46.76 numéro *quarante-neuf*.
+g1 48.39 Écris *A* ou *B*.
+g2 49.76 Le choix qui gagne, je le *fais*.
+g3 51.34 
+h1 55.30 Et là, Gérard me dit tout bas :
+h3 57.49 « Surtout…
+h4 58.49 *pas B.* »
+fin 59.26 
 `);
