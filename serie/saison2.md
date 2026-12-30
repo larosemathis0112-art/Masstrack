@@ -31,3 +31,7 @@
 
 ## Compter les votes
 Au bout de 48 heures, noter le nombre de A et de B, et le nombre d'abonnés. Ces trois chiffres suffisent pour fabriquer l'épisode suivant.
+
+## Repères
+- Départ (30 décembre) : 23 abonnés, durée moyenne de visionnage 24 secondes. Premier objectif de la cagnotte : 100.
+- Chaque épisode dure 1 minute, avec une surprise toutes les 4 à 5 secondes et un rebondissement avant la fin.

@@ -15,3 +15,5 @@ export function cartes(tA,tB,A,B,res){const c=(t,x,l,col,L,p)=>{if(t<0)return;zo
   L.forEach((s,i)=>mots(s,x+215,1118+(i-(L.length-1)/2)*62,s.length>11?52:60));
   if(p!=null){const k=ss(.2,1.4,t);boite(x,1250,430,70,30,'#fff8e2');X.fillStyle=col;X.beginPath();X.roundRect(x,1250,Math.max(60,430*p/100*k),70,30);X.fill();mots(Math.round(p*k)+' %',x+215,1288,54)}})};
   c(tA,80,'A','#2f7de1',A,res?.a);c(tB,570,'B','#e2483d',B,res&&100-res.a)}
+// compte à rebours 5, 4, 3, 2, 1 puis « VOTE ! »
+export function minuteur(t){if(t<0)return;const n=5-Math.floor(t),k=pop(t%1);texte(n>0?'*'+n+'*':'*VOTE !*',W/2,1400,n>0?230:150,n>0?k:1)}
