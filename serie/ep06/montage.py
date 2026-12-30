@@ -16,5 +16,12 @@ for i,(p,a,b,g) in enumerate(SEG):
     n='ab'.index(p);f.append(f"[{n}:a]aresample=44100,aformat=channel_layouts=mono,atrim={a}:{b},asetpts=N/SR/TB,afade=t=in:d=0.015,afade=t=out:st={b-a-.02}:d=0.02,apad=pad_dur={g}[s{i}]")
     L+=[(k,pos+t-a,x)for k,q,t,x in R if q==p and a<=t<b];pos+=b-a+g
 L.append(('fin',pos+.15,''));assert len(L)==len(R)+1
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i','ep06/voix-a.mp3','-i','ep06/voix-b.mp3','-filter_complex',';'.join(f)+';'+''.join(f'[s{i}]'for i in range(len(SEG)))+f'concat=n={len(SEG)}:v=0:a=1[o]','-map','[o]','-b:a','192k','ep06/voix.mp3'],check=True)
+# phrases de Hugo déjà enregistrées dans les épisodes 2 à 5 : (clé, épisode, début, fin, repère, décalage, gain, texte)
+R2=[('s1',4,43.77,44.15,'v1',.3,1,'Et là,'),('s2',5,48.39,48.95,'v1',.85,1.45,"*J'ouvre.*"),('s3',3,50.62,51.13,'v1',1.6,1,'Dedans…'),('s4',4,42.62,43.32,'v1',3.35,1.5,'Comme des *jouets*.'),('s5',2,25.91,26.17,'g3',.35,1,''),('s6',2,14.76,15.42,'g3',1.35,1,'')]
+T0={k:t for k,t,_ in L};ins=[];g=[]
+for i,(k,e,a,b,r,d,v,x) in enumerate(R2):
+    t=T0[r]+d;L.append((k,t,x));ins+=['-i',f'ep0{e}/voix.mp3']
+    g.append(f"[{i+2}:a]aresample=44100,aformat=channel_layouts=mono,atrim={a}:{b},asetpts=N/SR/TB,volume={v},afade=t=in:d=0.012,afade=t=out:st={b-a-.04}:d=0.04,adelay={round(t*1000)}[r{i}]")
+L.sort(key=lambda l:l[1])
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','ep06/voix-a.mp3','-i','ep06/voix-b.mp3',*ins,'-filter_complex',';'.join(f+g)+';'+''.join(f'[s{i}]'for i in range(len(SEG)))+f'concat=n={len(SEG)}:v=0:a=1[m];[m]'+''.join(f'[r{i}]'for i in range(len(R2)))+f'amix=inputs={len(R2)+1}:normalize=0:duration=first,alimiter=limit=0.9:level=0[o]','-map','[o]','-b:a','192k','ep06/voix.mp3'],check=True)
 open('ep06/repliques.js','w').write("import {lire} from '/moteur/accessoires.js';\n// écrit par montage.py\nexport const {c,ST}=lire(`\n"+'\n'.join(f'{k} {t:.2f} {x}'for k,t,x in L)+'\n`);\n');print('fin',round(pos,2))
