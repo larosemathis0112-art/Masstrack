@@ -35,6 +35,13 @@
 | J-3 | 15. Le vote final | Léo | Le maire |
 | J-0 | Résultat, en direct ou en vidéo courte | | |
 
+## Résultats
+| Épisode | Gagnant | Abonnés ce jour-là |
+|---|---|---|
+| 6 | **A**, le mercredi revient | 73 |
+
+Épisode 7 : le mercredi ne s'arrête plus, donc l'élection ne peut plus avoir lieu. Gérard s'est trompé (« Oups »). Le numéro 49 apparaît derrière Léo.
+
 ## Entre deux épisodes
 - **Le lendemain :** réponse en vidéo à un commentaire (« Pourquoi tu as voté B ? »).
 - **Le surlendemain :** 10 secondes avec la cagnotte et les résultats provisoires.

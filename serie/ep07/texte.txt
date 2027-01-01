@@ -1,0 +1,5 @@
+Voix Hugo (ma0VAF0g0SUBIfA6Hu3t), eleven_v4, une seule prise. Texte exact :
+
+Dans ma ville, vous avez voté A. Alors, à minuit, le mercredi revient ! Tout le monde danse. Même le croissant. Mais le lendemain... c'est encore mercredi. Et le jour d'après ? Mercredi. La mamie fête son anniversaire pour la neuvième fois. Moi, j'ai mangé neuf gâteaux. J'ai mal au ventre. Je demande pourquoi à Gérard. Il me dit : Oups. Le maire, lui, il rigole. Toujours mercredi ? Alors, jamais d'élection ! Pour l'arrêter, je dois être candidat. Il me manque vingt-sept pièces. Un abonné, égal une pièce. Et la ville cherche le coupable. Le coupable... c'est moi. C'est vous qui décidez. A : j'avoue tout. B : j'accuse le maire. Écris A ou B. Vous avez quarante-huit heures. Le soir, sous mon oreiller, je trouve la page du mercredi. Derrière, c'est écrit : Merci, Léo. Signé : numéro quarante-neuf. Et là, Gérard me dit tout bas : Petit... il est derrière toi.
+
+Ensuite : ep07/voix-brute.mp3 + ep07/debuts.json (début de chaque réplique + fin), python3 ep07/montage.py, ./fabriquer.sh ep07
