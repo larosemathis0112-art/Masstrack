@@ -30,7 +30,7 @@ j1 C'est *vous* qui décidez.
 j2 A : j'avoue *tout*.
 j3 B : j'accuse le *maire*.
 j4 Écris *A* ou *B*.
-j5 Vous avez *quarante-huit* heures.
+j5 Vous avez *48 heures*.
 k1 Le soir, sous mon oreiller,
 k2 je trouve la *page* du mercredi.
 k3 Derrière, c'est écrit :
@@ -41,7 +41,7 @@ l1 Et là, Gérard me dit tout bas :
 l2 « Petit…
 l3 il est *derrière toi*. »"""
 R=[l.split(' ',1) for l in R.split('\n')]
-PAUSE={'b1':.2,'c1':.5,'d1':.5,'e1':.35,'e3':.3,'f1':.35,'i2':.2,'g1':.4,'h1':.3,'i1':.35,'j1':.4,'k1':.6,'l1':.5,'l3':.3}  # silence ajouté AVANT la réplique
+PAUSE={'b1':.1,'c1':.15,'d1':.15,'e1':.15,'f1':.1,'g1':.15,'i1':.1,'j1':.15,'k1':.25,'l1':.25}  # silence ajouté AVANT la réplique
 L=[];D='ep07/debuts.json'
 if os.path.exists(D):
     d=json.load(open(D));fin=d.pop('fin');g=[];pos=0;cur=0;f=[]

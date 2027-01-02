@@ -8,7 +8,7 @@ import {piece,ch,double,v3} from '/moteur/scene.js';
 import {etiquette} from '/moteur/accessoires.js';
 import {bandeau,cartes,minuteur} from '/moteur/vote.js';
 import {c,ST} from './repliques.js';
-const FIN=61,CAMPAGNE={jours:27,pieces:73,but:100},A=["J'avoue",'tout'],B=["J'accuse",'le maire'];
+const FIN=62.6,CAMPAGNE={jours:27,pieces:73,but:100},A=["J'avoue",'tout'],B=["J'accuse",'le maire'];
 const bocal=ajoute(new THREE.Group());const verre=mesh(cyl(.75,.75,1.5,40),new THREE.MeshStandardMaterial({color:'#dff3ff',transparent:true,opacity:.3,roughness:.1}),[0,.8,0]);verre.castShadow=false;
 bocal.add(mesh(cyl(.78,.78,.08,40),'#bfe0f2',[0,.04,0]),verre,mesh(new THREE.TorusGeometry(.75,.06,12,48),'#17a398',[0,1.55,0],[Math.PI/2,0,0]));
 const eti=panneau(1.05,.5,toile(630,300,(x,w,h)=>{x.fillStyle='#fff8e2';x.beginPath();x.roundRect(0,0,w,h,50);x.fill();x.fillStyle='#1b1430';x.font='112px Lilita';x.fillText('CAGNOTTE',w/2,h/2+8)},{transparent:true}));eti.position.set(0,1.12,.8);bocal.add(eti);
